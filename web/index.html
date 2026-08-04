@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Manga Notification Tracker</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">PERSONAL RELEASE MONITOR</p>
+          <h1>Manga Notification Tracker</h1>
+          <p class="subtitle">Track chapter releases from the sites you choose.</p>
+        </div>
+        <div class="header-actions">
+          <span class="api-status" id="api-status">Connecting…</span>
+          <button class="button secondary" id="settings-button" type="button">Settings</button>
+        </div>
+      </header>
+
+      <section class="layout">
+        <section class="library card">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">LIBRARY</p>
+              <h2>Your subscriptions</h2>
+            </div>
+            <button class="button primary" id="new-button" type="button">+ Add manga</button>
+          </div>
+          <div class="manga-list" id="manga-list" aria-live="polite"></div>
+        </section>
+
+        <section class="editor card">
+          <div class="section-heading compact">
+            <div>
+              <p class="eyebrow">SUBSCRIPTION</p>
+              <h2 id="form-title">Add manga</h2>
+            </div>
+            <button class="button secondary hidden" id="check-button" type="button">Check now</button>
+          </div>
+          <form id="manga-form">
+            <label>Title<input name="title" required placeholder="e.g. One Piece"></label>
+            <label>Release page URL<input name="source_url" required type="url" placeholder="https://example.com/series"></label>
+            <div class="two-columns">
+              <label>Check interval (minutes)<input name="check_interval_minutes" required type="number" min="1" max="10080" value="60"></label>
+              <label class="toggle-label"><input name="notifications_enabled" type="checkbox" checked><span>Send Discord alerts</span></label>
+            </div>
+            <details>
+              <summary>Advanced scraper settings</summary>
+              <label>CSS selector <span class="hint">(optional)</span><input name="css_selector" placeholder="div.chapter-list a"></label>
+              <label>Chapter regex <span class="hint">(optional)</span><input name="chapter_regex" placeholder="Chapter\s+(\d+(?:\.\d+)?)"></label>
+              <label class="toggle-label"><input name="selenium_enabled" type="checkbox"><span>Use Selenium if the HTTP request fails</span></label>
+            </details>
+            <p class="form-note">The first successful check establishes the current chapter. Newer uploads notify Discord when enabled.</p>
+            <div class="form-actions">
+              <button class="button primary" id="save-button" type="submit">Save subscription</button>
+              <button class="button danger hidden" id="delete-button" type="button">Delete</button>
+            </div>
+          </form>
+        </section>
+      </section>
+    </main>
+
+    <dialog id="settings-dialog">
+      <form id="settings-form" method="dialog">
+        <div class="section-heading compact">
+          <div><p class="eyebrow">CONFIGURATION</p><h2>Settings</h2></div>
+          <button class="icon-button" type="button" id="close-settings" aria-label="Close">×</button>
+        </div>
+        <label>Discord webhook URL<input name="discord_webhook_url" type="password" placeholder="https://discord.com/api/webhooks/…"></label>
+        <label>Local API port<input name="api_port" type="number" min="1" max="65535" required></label>
+        <p class="form-note">Keep this page private. Changing the port takes effect after restarting the app.</p>
+        <div class="form-actions"><button class="button primary" type="submit">Save settings</button></div>
+      </form>
+    </dialog>
+    <div class="toast hidden" id="toast" role="status"></div>
+    <script src="/app.js"></script>
+  </body>
+</html>

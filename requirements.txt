@@ -1,0 +1,5 @@
+beautifulsoup4>=4.12,<5
+requests>=2.31,<3
+# Optional: install selenium plus a compatible browser driver to use Selenium fallbacks.
+selenium>=4.18,<5
+
